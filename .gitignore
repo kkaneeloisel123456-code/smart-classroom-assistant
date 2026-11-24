@@ -1,0 +1,5 @@
+# Temporary and generated QA files
+~$*.docx
+*.tmp
+.DS_Store
+Thumbs.db

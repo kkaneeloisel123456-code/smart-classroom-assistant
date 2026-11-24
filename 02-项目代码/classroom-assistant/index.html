@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f766e" />
+  <title>ClassPilot 智能教室助手</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230f766e'/%3E%3Cpath d='M18 18h28v20H18zM25 46h14M32 38v8' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css?v=20261124" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="主导航">
+      <div class="brand">
+        <span class="brand-mark"><span class="icon" data-icon="sparkles"></span></span>
+        <div><strong>ClassPilot</strong><span>智能教室助手</span></div>
+      </div>
+      <nav class="nav-list">
+        <button class="nav-item active" data-view="dashboard"><span class="icon" data-icon="layout"></span><span>课堂总览</span></button>
+        <button class="nav-item" data-view="attendance"><span class="icon" data-icon="users"></span><span>智能点名</span><b class="nav-badge" id="absenceBadge">3</b></button>
+        <button class="nav-item" data-view="projector"><span class="icon" data-icon="monitor"></span><span>投影控制</span></button>
+        <button class="nav-item" data-view="qa"><span class="icon" data-icon="message"></span><span>课堂答疑</span></button>
+        <button class="nav-item" data-view="participation"><span class="icon" data-icon="hand"></span><span>课堂参与</span><b class="nav-badge" id="feedbackBadge">9</b></button>
+        <button class="nav-item" data-view="flow"><span class="icon" data-icon="workflow"></span><span>系统链路</span></button>
+      </nav>
+      <div class="sidebar-foot">
+        <div class="connection"><span class="status-dot online"></span><div><strong>设备在线</strong><span>5 / 5 模块正常</span></div></div>
+        <button class="icon-button" id="themeButton" title="切换主题" aria-label="切换主题"><span class="icon" data-icon="moon"></span></button>
+      </div>
+    </aside>
+
+    <div class="app-main">
+      <header class="topbar">
+        <div class="class-meta"><strong>智能教室助手</strong><span>逸夫楼 A302 · 第 12 周</span></div>
+        <div class="topbar-actions">
+          <span class="state-label">本地模拟</span>
+          <span class="live-pill"><i></i>课堂进行中</span>
+          <time id="clock">--:--</time>
+          <button class="icon-button" id="resetDemo" title="重置演示数据" aria-label="重置演示数据"><span class="icon" data-icon="rotate"></span></button>
+          <button class="icon-button" id="micButton" title="语音指令" aria-label="语音指令"><span class="icon" data-icon="mic"></span></button>
+        </div>
+      </header>
+
+      <main class="content">
+        <section class="view active" id="view-dashboard">
+          <div class="page-heading">
+            <div><p class="eyebrow">实时课堂</p><h1>课堂总览</h1><p>感知现场、理解指令、执行任务，并持续核对结果。</p></div>
+            <button class="primary-button" data-action="attendance"><span class="icon" data-icon="scan"></span>开始点名</button>
+          </div>
+
+          <form class="command-bar" id="commandForm">
+            <span class="icon" data-icon="sparkles"></span>
+            <input id="commandInput" aria-label="快捷指令" placeholder="输入指令，例如：再叫一下他们 / 打开投影，放到昨天那一页" autocomplete="off" />
+            <button type="submit" class="command-submit" aria-label="执行指令"><span class="icon" data-icon="arrow-right"></span></button>
+          </form>
+          <div class="command-suggestions">
+            <button data-command="帮我点个名">帮我点个名</button>
+            <button data-command="打开投影，放到昨天那一页">打开投影，放到昨天那一页</button>
+            <button data-command="回答：什么是反馈闭环？">什么是反馈闭环？</button>
+          </div>
+
+          <div class="metric-grid">
+            <article class="metric"><span class="metric-icon teal"><span class="icon" data-icon="users"></span></span><div><span>实到人数</span><strong><b id="presentMetric">39</b> / 42</strong><small>识别率 92.9%</small></div></article>
+            <article class="metric"><span class="metric-icon amber"><span class="icon" data-icon="user-x"></span></span><div><span>待确认缺勤</span><strong id="absentMetric">3 人</strong><small>尚未写入考勤</small></div></article>
+            <article class="metric"><span class="metric-icon blue"><span class="icon" data-icon="monitor"></span></span><div><span>投影状态</span><strong id="projectorMetric">待机</strong><small id="projectorSub">HDMI 1 · 第 18 页</small></div></article>
+            <article class="metric"><span class="metric-icon coral"><span class="icon" data-icon="activity"></span></span><div><span>链路延迟</span><strong>186 ms</strong><small>感知到执行</small></div></article>
+          </div>
+
+          <div class="dashboard-grid">
+            <section class="panel lesson-panel">
+              <div class="panel-header"><div><span class="panel-kicker">当前课程</span><h2>智能机器人系统集成</h2></div><span class="lesson-time">09:55 - 11:35</span></div>
+              <div class="lesson-progress"><div><span>课程进度</span><strong>62%</strong></div><div class="progress-track"><i></i></div></div>
+              <div class="lesson-outline">
+                <div class="outline-item done"><span>1</span><div><strong>机器人本质与组成</strong><small>已完成 · 18 分钟</small></div></div>
+                <div class="outline-item current"><span>2</span><div><strong>感知—决策—执行闭环</strong><small>讲授中 · 当前第 18 页</small></div></div>
+                <div class="outline-item"><span>3</span><div><strong>典型机器人系统案例</strong><small>预计 10:52 开始</small></div></div>
+              </div>
+            </section>
+
+            <section class="panel device-panel">
+              <div class="panel-header"><div><span class="panel-kicker">设备控制</span><h2>教室状态</h2></div><button class="text-button" data-view-target="projector">全部控制</button></div>
+              <div class="device-list">
+                <div class="device-row"><span class="device-icon"><span class="icon" data-icon="monitor"></span></span><div><strong>投影仪</strong><small id="deviceProjectorText">待机 · HDMI 1</small></div><button class="switch" id="quickPower" aria-label="投影仪开关"><i></i></button></div>
+                <div class="device-row"><span class="device-icon"><span class="icon" data-icon="camera"></span></span><div><strong>教室摄像头</strong><small>在线 · 人脸识别开启</small></div><span class="state-label ok">正常</span></div>
+                <div class="device-row"><span class="device-icon"><span class="icon" data-icon="volume"></span></span><div><strong>扩声系统</strong><small>音量 42% · 无啸叫</small></div><span class="state-label ok">正常</span></div>
+              </div>
+            </section>
+
+            <section class="panel camera-panel">
+              <div class="panel-header"><div><span class="panel-kicker">视觉感知</span><h2>教室实时画面</h2></div><span class="state-label ok">识别中</span></div>
+              <div class="camera-feed"><img src="assets/classroom.jpg" alt="教室摄像头画面" /><span class="camera-tag">CAM A302 · 1080P</span><span class="face-box face-one">S12</span><span class="face-box face-two">S27</span></div>
+            </section>
+
+            <section class="panel log-panel">
+              <div class="panel-header"><div><span class="panel-kicker">反馈闭环</span><h2>最近动作</h2></div><button class="text-button" id="clearLogs">清空</button></div>
+              <ol class="activity-log" id="activityLog">
+                <li><span class="log-dot success"></span><div><strong>已恢复昨日课件位置</strong><small>投影回读：第 18 页 · 09:57</small></div></li>
+                <li><span class="log-dot info"></span><div><strong>完成课堂人员识别</strong><small>实到 39 人，待确认 3 人 · 09:55</small></div></li>
+                <li><span class="log-dot success"></span><div><strong>教学设备自检通过</strong><small>5 个模块在线 · 09:53</small></div></li>
+              </ol>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="view-attendance">
+          <div class="page-heading"><div><p class="eyebrow">视觉点名</p><h1>智能点名</h1><p>摄像头识别与人工确认结合，教师可修正状态、处理申诉并导出记录。</p></div><div class="heading-actions"><button class="secondary-button" id="exportAttendance"><span class="icon" data-icon="download"></span>导出记录</button><button class="secondary-button" id="rescanButton"><span class="icon" data-icon="rotate"></span>重新扫描</button><button class="primary-button" id="confirmAttendance"><span class="icon" data-icon="check"></span>确认考勤</button></div></div>
+          <div class="attendance-summary"><div><span>识别进度</span><strong id="scanStatus">扫描完成</strong><div class="progress-track"><i id="scanProgress" style="width:100%"></i></div></div><div><span>实到</span><strong class="green-text" id="presentCount">39</strong></div><div><span>迟到 / 请假</span><strong id="exceptionCount">0</strong></div><div><span>待确认</span><strong class="amber-text" id="pendingCount">3</strong></div><div><span>待处理申诉</span><strong class="coral-text" id="appealCount">1</strong></div></div>
+          <section class="panel attendance-panel">
+            <div class="table-toolbar"><div class="segmented" id="attendanceFilter"><button class="active" data-filter="all">全部</button><button data-filter="present">已到</button><button data-filter="pending">待核验</button><button data-filter="late">迟到</button><button data-filter="leave">请假</button><button data-filter="absent">缺勤</button></div><label class="search-field"><span class="icon" data-icon="search"></span><input id="studentSearch" placeholder="搜索姓名或学号" /></label></div>
+            <div class="student-table-wrap"><table class="student-table"><thead><tr><th>学生</th><th>学号</th><th>识别方式</th><th>置信度</th><th>状态</th><th></th></tr></thead><tbody id="studentRows"></tbody></table></div>
+          </section>
+          <section class="panel appeal-panel"><div class="panel-header"><div><span class="panel-kicker">学生自助</span><h2>待处理考勤申诉</h2></div><span class="state-label warn" id="appealState">1 条待处理</span></div><div class="appeal-row" id="appealRow"><span class="student-avatar">娜</span><div><strong>李娜 · 20240127</strong><p>我在 09:58 从后门进入，摄像头没有识别到，希望核对课堂录像。</p><small>提交于 10:06 · 已授权教师查看对应时间片段</small></div><div class="appeal-actions"><button class="secondary-button" id="rejectAppeal">驳回</button><button class="primary-button" id="approveAppeal">核验并改为迟到</button></div></div></section>
+        </section>
+
+        <section class="view" id="view-projector">
+          <div class="page-heading"><div><p class="eyebrow">设备执行</p><h1>投影控制</h1><p>每条控制指令都读取设备实际状态，确认成功后再向教师反馈。</p></div><button class="power-button" id="mainPower"><span class="icon" data-icon="power"></span><span>打开投影</span></button></div>
+          <div class="projector-layout">
+            <section class="projection-stage">
+              <div class="screen-frame"><div class="screen-slide" id="screenSlide"><span class="slide-section">第二部分</span><h2>智能机器人核心闭环</h2><div class="slide-flow"><b>感知</b><i>→</i><b>决策</b><i>→</i><b>规划</b><i>→</i><b>控制</b></div><p>通过反馈不断比较实际状态与期望状态</p><span class="slide-page">18</span></div><div class="screen-off" id="screenOff"><span class="icon" data-icon="power"></span><p>投影仪处于待机状态</p></div></div>
+              <div class="projection-toolbar"><button id="prevPage" class="icon-button" title="上一页"><span class="icon" data-icon="chevron-left"></span></button><strong>第 <span id="pageNumber">18</span> 页 / 32</strong><button id="nextPage" class="icon-button" title="下一页"><span class="icon" data-icon="chevron-right"></span></button></div>
+            </section>
+            <aside class="control-panel">
+              <div class="control-group"><label>信号源</label><div class="segmented source-control"><button class="active" data-source="HDMI 1">HDMI 1</button><button data-source="HDMI 2">HDMI 2</button><button data-source="无线投屏">无线</button></div></div>
+              <div class="control-group"><label for="brightness">亮度 <strong id="brightnessValue">60%</strong></label><input id="brightness" type="range" min="20" max="100" value="60" /></div>
+              <div class="control-group"><label>快捷动作</label><div class="action-grid"><button data-projector-action="restore"><span class="icon" data-icon="history"></span>恢复上次</button><button data-projector-action="blank"><span class="icon" data-icon="eye-off"></span>临时黑屏</button><button data-projector-action="focus"><span class="icon" data-icon="maximize"></span>聚焦画面</button><button data-projector-action="freeze"><span class="icon" data-icon="pause"></span>冻结画面</button></div></div>
+              <div class="device-health"><span class="status-dot online"></span><div><strong>设备通信正常</strong><small id="projectorFeedback">最近回读：待机 · 186 ms</small></div></div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="view" id="view-qa">
+          <div class="page-heading"><div><p class="eyebrow">上下文理解</p><h1>课堂答疑</h1><p>结合当前课件、课程知识库和对话上下文回答，无法确认时主动追问。</p></div><button class="secondary-button" id="newChat"><span class="icon" data-icon="plus"></span>新对话</button></div>
+          <div class="qa-layout">
+            <aside class="topic-list"><span>常见问题</span><button data-question="什么是系统集成？">什么是系统集成？</button><button data-question="为什么要有反馈闭环？">为什么要有反馈闭环？</button><button data-question="机器人由哪些部分组成？">机器人由哪些部分组成？</button><button data-question="水杯滑了属于哪一步？">水杯滑了属于哪一步？</button><div class="context-card"><span class="icon" data-icon="brain"></span><div><strong>当前上下文</strong><p>课件第 18 页<br />话题：反馈闭环<br />角色：学生</p></div></div></aside>
+            <section class="chat-panel"><div class="chat-header"><div><span class="assistant-avatar"><span class="icon" data-icon="bot"></span></span><div><strong>课堂助手</strong><small><i></i>知识库已连接</small></div></div><span class="context-badge">上下文窗口 6 轮</span></div><div class="messages" id="messages"><div class="message assistant"><span class="assistant-avatar"><span class="icon" data-icon="bot"></span></span><div><p>我已经读取当前课件和课堂进度。你可以直接问“这个为什么难”或“水杯那个算哪一步”，我会结合上下文理解。</p><small>09:58</small></div></div></div><form class="chat-input" id="chatForm"><textarea id="chatText" rows="1" placeholder="输入问题，可以使用“那个”“它”“我们这个”等自然表达"></textarea><button type="submit" aria-label="发送"><span class="icon" data-icon="send"></span></button></form></section>
+          </div>
+        </section>
+
+        <section class="view" id="view-participation">
+          <div class="page-heading"><div><p class="eyebrow">学生参与</p><h1>课堂参与与反馈</h1><p>让学生低压力提问、反馈理解程度，并能查看和申诉自己的考勤结果。</p></div><span class="privacy-hint"><span class="icon" data-icon="shield"></span>匿名内容不展示身份</span></div>
+          <div class="participation-metrics"><article><span>当前理解度</span><strong id="understandingRate">78%</strong><small>33 / 42 人已反馈</small></article><article><span>没听懂</span><strong class="amber-text" id="unclearCount">9</strong><small>集中在“反馈闭环”</small></article><article><span>匿名问题</span><strong id="questionCount">4</strong><small>2 条等待教师回应</small></article><article><span>我的考勤</span><strong class="coral-text">待核验</strong><small>已提交 1 条申诉</small></article></div>
+          <div class="participation-grid">
+            <section class="panel feedback-panel"><div class="panel-header"><div><span class="panel-kicker">即时反馈</span><h2>这一部分听懂了吗？</h2></div><span class="state-label ok" id="feedbackState">开放中</span></div><div class="understanding-actions" id="understandingActions"><button data-understanding="clear"><span class="icon" data-icon="check"></span><strong>听懂了</strong><small>继续讲</small></button><button data-understanding="partial"><span class="icon" data-icon="activity"></span><strong>有点模糊</strong><small>需要例子</small></button><button data-understanding="unclear"><span class="icon" data-icon="alert"></span><strong>没听懂</strong><small>希望重讲</small></button></div><div class="feedback-distribution"><div><span>听懂了</span><i><b style="width:61%"></b></i><strong>61%</strong></div><div><span>有点模糊</span><i><b style="width:17%"></b></i><strong>17%</strong></div><div><span>没听懂</span><i><b class="warn-bar" style="width:22%"></b></i><strong>22%</strong></div></div></section>
+            <section class="panel anonymous-panel"><div class="panel-header"><div><span class="panel-kicker">匿名提问</span><h2>向老师提问</h2></div><span class="state-label">不记录姓名</span></div><form id="anonymousForm" class="participation-form"><label>问题内容<textarea id="anonymousQuestion" rows="4" placeholder="例如：为什么设备回读也属于反馈？"></textarea></label><label class="checkbox-row"><input id="shareQuestion" type="checkbox" checked /><span>允许将问题展示给全班</span></label><button class="primary-button" type="submit"><span class="icon" data-icon="send"></span>匿名提交</button></form></section>
+            <section class="panel appeal-form-panel"><div class="panel-header"><div><span class="panel-kicker">考勤自助</span><h2>提交考勤申诉</h2></div><span class="state-label warn">本节课待核验</span></div><form id="appealForm" class="participation-form compact"><div class="form-grid"><label>当前记录<input value="缺勤" disabled /></label><label>申请修改为<select id="appealTarget"><option value="late">迟到</option><option value="present">已到</option><option value="leave">请假</option></select></label></div><label>情况说明<textarea id="appealReason" rows="3" placeholder="说明到达时间或未识别原因"></textarea></label><button class="secondary-button" type="submit"><span class="icon" data-icon="file"></span>提交给任课教师</button></form></section>
+            <section class="panel question-queue"><div class="panel-header"><div><span class="panel-kicker">教师视图</span><h2>高频问题队列</h2></div><button class="text-button" id="markQuestionsDone">标记已回应</button></div><ol id="questionQueue"><li><span>12</span><div><strong>设备收到命令，为什么还不能算执行成功？</strong><small>匿名 · 12 人同问</small></div></li><li><span>7</span><div><strong>“水杯滑了”是感知还是反馈？</strong><small>匿名 · 7 人同问</small></div></li></ol></section>
+          </div>
+        </section>
+
+        <section class="view" id="view-flow">
+          <div class="page-heading"><div><p class="eyebrow">系统集成</p><h1>全链路运行状态</h1><p>任何单一模块都不能独立完成任务，稳定性来自正确时序与反馈闭环。</p></div><span class="health-score">系统健康度 <strong>98</strong></span></div>
+          <section class="flow-board">
+            <div class="flow-main"><article class="flow-node active"><span class="icon" data-icon="radio"></span><strong>感知</strong><small>语音 · 视觉 · 设备状态</small><em>24 ms</em></article><i class="flow-arrow">→</i><article class="flow-node active"><span class="icon" data-icon="brain"></span><strong>决策</strong><small>意图 · 指代 · 权限</small><em>68 ms</em></article><i class="flow-arrow">→</i><article class="flow-node active"><span class="icon" data-icon="route"></span><strong>规划</strong><small>拆分 · 排序 · 重试</small><em>31 ms</em></article><i class="flow-arrow">→</i><article class="flow-node active"><span class="icon" data-icon="play"></span><strong>执行</strong><small>点名 · 投影 · 答疑</small><em>63 ms</em></article></div>
+            <div class="feedback-loop"><span class="icon" data-icon="rotate"></span><div><strong>反馈闭环</strong><p>比较实际结果与期望状态，不一致时返回决策和规划。</p></div><span class="state-label ok">运行中</span></div>
+            <div class="integration-strip"><span>系统集成</span><b>设备驱动</b><b>消息通信</b><b>上下文记忆</b><b>权限控制</b><b>异常处理</b><b>运行日志</b></div>
+          </section>
+          <section class="panel trace-panel"><div class="panel-header"><div><span class="panel-kicker">最近一次链路</span><h2>“打开，放到昨天那一页”</h2></div><span class="state-label ok">执行成功</span></div><div class="trace-steps"><div><span>1</span><strong>感知</strong><p>教师语音输入，声纹身份通过</p></div><div><span>2</span><strong>决策</strong><p>“打开”补全为投影仪，“那一页”解析为第 18 页</p></div><div><span>3</span><strong>规划</strong><p>开机 → 切换 HDMI 1 → 定位课件页码</p></div><div><span>4</span><strong>反馈</strong><p>回读设备状态与课件页码，均与期望一致</p></div></div></section>
+          <div class="governance-grid">
+            <section class="panel privacy-panel"><div class="panel-header"><div><span class="panel-kicker">权限与隐私</span><h2>课堂采集控制</h2></div><span class="state-label ok" id="privacyState">最小必要采集</span></div><div class="policy-list"><label><span><strong>人脸识别</strong><small>仅用于本节课点名，课后自动删除特征</small></span><button class="switch on" data-privacy="camera" aria-label="切换人脸识别"><i></i></button></label><label><span><strong>语音监听</strong><small>仅教师唤醒后处理，不保存原始音频</small></span><button class="switch on" data-privacy="microphone" aria-label="切换语音监听"><i></i></button></label><label><span><strong>课堂录像</strong><small>默认关闭，开启时向全班显示提示</small></span><button class="switch" data-privacy="recording" aria-label="切换课堂录像"><i></i></button></label></div></section>
+            <section class="panel fallback-panel"><div class="panel-header"><div><span class="panel-kicker">异常处理</span><h2>设备故障降级</h2></div><span class="state-label ok" id="fallbackState">设备正常</span></div><div class="fallback-body"><span class="fallback-icon"><span class="icon" data-icon="monitor"></span></span><div><strong id="fallbackTitle">投影控制链路可用</strong><p id="fallbackDetail">设备回读正常，自动控制与自然语言指令均可使用。</p></div></div><div class="fallback-actions"><button class="secondary-button" id="simulateFailure">模拟断连</button><button class="primary-button" id="retryDevice" hidden>重新连接</button></div></section>
+          </div>
+        </section>
+      </main>
+
+      <nav class="bottom-nav" aria-label="移动端导航"><button class="active" data-view="dashboard"><span class="icon" data-icon="layout"></span><small>总览</small></button><button data-view="attendance"><span class="icon" data-icon="users"></span><small>点名</small></button><button data-view="projector"><span class="icon" data-icon="monitor"></span><small>投影</small></button><button data-view="qa"><span class="icon" data-icon="message"></span><small>答疑</small></button><button data-view="participation"><span class="icon" data-icon="hand"></span><small>参与</small></button></nav>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="confirmModal" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-icon"><span class="icon" data-icon="alert"></span></div><h2 id="modalTitle">确认缺勤记录</h2><p id="confirmAttendanceCopy">待核验学生仍未应答。确认后才会写入缺勤记录。</p><div class="absence-list" id="confirmAttendanceList"></div><div class="modal-actions"><button class="secondary-button" data-modal-close>暂不记录</button><button class="danger-button" id="commitAttendance">确认缺勤</button></div></div></div>
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+  <script src="app.js?v=20261124"></script>
+</body>
+</html>
