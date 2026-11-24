@@ -115,6 +115,13 @@ function addLog(title, detail, kind = 'success') {
   li.innerHTML = `<span class="log-dot ${kind}"></span><div><strong>${title}</strong><small>${detail} · ${time}</small></div>`;
   list.prepend(li);
   while (list.children.length > 5) list.lastElementChild.remove();
+  const audit = document.querySelector('#auditTrail');
+  if (audit) {
+    const row = document.createElement('div');
+    row.innerHTML = `<time>${time}</time><span><strong>${escapeHtml(title)}</strong><small>${escapeHtml(detail)}</small></span><em>已记录</em>`;
+    audit.prepend(row);
+    while (audit.children.length > 6) audit.lastElementChild.remove();
+  }
 }
 
 function updateProjector() {
@@ -247,6 +254,11 @@ function bindEvents() {
   document.querySelectorAll('[data-projector-action]').forEach((button) => button.addEventListener('click', () => projectorAction(button.dataset.projectorAction, button)));
   document.querySelector('#attendanceFilter').addEventListener('click', (event) => { const button = event.target.closest('button'); if (!button) return; document.querySelectorAll('#attendanceFilter button').forEach((b) => b.classList.remove('active')); button.classList.add('active'); state.filter = button.dataset.filter; renderStudents(); });
   document.querySelector('#studentSearch').addEventListener('input', renderStudents);
+  document.querySelectorAll('[data-evidence]').forEach((button) => button.addEventListener('click', () => {
+    const name = button.dataset.evidence;
+    toast(`已打开${name}的授权时间片段，供教师人工核验`);
+    addLog('查看考勤识别依据', `${name} · 教师核验时间片段`, 'info');
+  }));
   document.querySelector('#studentRows').addEventListener('click', (event) => { const button = event.target.closest('[data-call]'); if (button) { toast(`正在呼叫 ${button.dataset.call}，等待 8 秒应答`); addLog(`呼叫 ${button.dataset.call}`, '暂无应答', 'info'); } });
   document.querySelector('#studentRows').addEventListener('change', (event) => { const select = event.target.closest('[data-status-id]'); if (select) updateStudentStatus(select.dataset.statusId, select.value); });
   document.querySelector('#rescanButton').addEventListener('click', rescan);
