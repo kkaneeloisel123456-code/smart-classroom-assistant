@@ -1,0 +1,34 @@
+const assert = require('node:assert/strict');
+const rules = require('./reservations');
+const now = new Date('2030-01-01T08:00:00').getTime();
+const base = { title: '课程讨论', room: 'A302', people: 20, start: '2030-01-01T10:00', end: '2030-01-01T12:00', status: 'active' };
+let count = 0;
+function check(name, item, records, valid) {
+  assert.equal(rules.validate({ ...base, ...item }, records, now) === '', valid, name); count++;
+}
+check('合法预约', {}, [], true);
+check('同一时段重复', {}, [base], false);
+check('完全包含已有时段', { start:'2030-01-01T09:00', end:'2030-01-01T13:00' }, [base], false);
+check('完全位于已有时段内', { start:'2030-01-01T10:30', end:'2030-01-01T11:00' }, [base], false);
+check('左侧重叠', { start:'2030-01-01T09:00', end:'2030-01-01T11:00' }, [base], false);
+check('右侧重叠', { start:'2030-01-01T11:00', end:'2030-01-01T13:00' }, [base], false);
+check('相邻时段', { start:'2030-01-01T12:00', end:'2030-01-01T13:00' }, [base], true);
+check('不同教室', { room:'B201' }, [base], true);
+check('取消后释放', {}, [{...base,status:'cancelled'}], true);
+check('容量边界', { people:48 }, [], true);
+check('超过容量', { people:49 }, [], false);
+check('小数人数', { people:1.5 }, [], false);
+check('零人数', { people:0 }, [], false);
+check('空标题', { title:' ' }, [], false);
+check('标题过长', { title:'测'.repeat(61) }, [], false);
+check('过去开始', { start:'2030-01-01T07:00' }, [], false);
+check('相同起止', { end:base.start }, [], false);
+check('反向时间', { end:'2030-01-01T09:00' }, [], false);
+check('超过六小时', { end:'2030-01-01T17:00' }, [], false);
+check('无效时间', { start:'invalid' }, [], false);
+check('无效教室', { room:'missing' }, [], false);
+assert.equal(rules.status(base, now), '待开始');
+assert.equal(rules.status(base, new Date(base.start).getTime()), '进行中');
+assert.equal(rules.status(base, new Date(base.end).getTime()), '已结束');
+assert.equal(rules.status({...base,status:'cancelled'}, now), '已取消');
+console.log(`${count + 4} 项预约规则测试通过`);

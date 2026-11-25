@@ -21,7 +21,7 @@
         <button class="nav-item" data-view="projector"><span class="icon" data-icon="monitor"></span><span>投影控制</span></button>
         <button class="nav-item" data-view="qa"><span class="icon" data-icon="message"></span><span>课堂答疑</span></button>
         <button class="nav-item" data-view="participation"><span class="icon" data-icon="hand"></span><span>课堂参与</span><b class="nav-badge" id="feedbackBadge">9</b></button>
-        <button class="nav-item" data-view="flow"><span class="icon" data-icon="workflow"></span><span>系统链路</span></button>
+        <button class="nav-item" data-view="reservations"><span class="icon" data-icon="file"></span><span>教室预约</span></button><button class="nav-item" data-view="flow"><span class="icon" data-icon="workflow"></span><span>系统链路</span></button>
       </nav>
       <div class="sidebar-foot">
         <div class="connection"><span class="status-dot online"></span><div><strong>设备在线</strong><span>5 / 5 模块正常</span></div></div>
@@ -148,7 +148,19 @@
           </div>
         </section>
 
-        <section class="view" id="view-flow">
+        <section class="view" id="view-reservations">
+<div class="page-heading"><div><p class="eyebrow">空间与教学协同</p><h1>教室预约</h1><p>安排活动并检查时间冲突。预约仅保存在当前浏览器。</p></div></div>
+<div class="reservation-layout"><section class="panel reservation-form"><div class="panel-header"><h2>创建活动预约</h2><span class="state-label">本地模拟</span></div>
+<form id="reservationForm" novalidate>
+<label>活动名称<input name="title" maxlength="60" required placeholder="例如：智能教室课程讨论" /></label>
+<label>教室与设备<select name="room" required></select></label>
+<label>参与人数<input name="people" type="number" min="1" max="80" step="1" value="20" required /></label>
+<label>开始时间<input name="start" type="datetime-local" required /></label>
+<label>结束时间<input name="end" type="datetime-local" required /></label>
+<p>单次不超过 6 小时；相邻时段可连续预约。人数不能超过座位数。</p>
+<p id="reservationError" role="alert"></p><button class="primary-button" type="submit">检查冲突并预约</button>
+</form></section><section class="panel"><div class="panel-header"><h2>预约时间表</h2><span id="reservationCount" class="state-label">0 条记录</span></div>
+<label class="reservation-filter">筛选教室 <select id="reservationFilter"><option value="">全部教室</option><option>A302</option><option>A305</option><option>B201</option></select></label><div id="reservationList" aria-live="polite"></div></section></div></section><section class="view" id="view-flow">
           <div class="page-heading"><div><p class="eyebrow">系统集成</p><h1>全链路运行状态</h1><p>任何单一模块都不能独立完成任务，稳定性来自正确时序与反馈闭环。</p></div><span class="health-score">系统健康度 <strong>98</strong></span></div>
           <section class="flow-board">
             <div class="flow-main"><article class="flow-node active"><span class="icon" data-icon="radio"></span><strong>感知</strong><small>语音 · 视觉 · 设备状态</small><em>24 ms</em></article><i class="flow-arrow">→</i><article class="flow-node active"><span class="icon" data-icon="brain"></span><strong>决策</strong><small>意图 · 指代 · 权限</small><em>68 ms</em></article><i class="flow-arrow">→</i><article class="flow-node active"><span class="icon" data-icon="route"></span><strong>规划</strong><small>拆分 · 排序 · 重试</small><em>31 ms</em></article><i class="flow-arrow">→</i><article class="flow-node active"><span class="icon" data-icon="play"></span><strong>执行</strong><small>点名 · 投影 · 答疑</small><em>63 ms</em></article></div>
@@ -166,12 +178,12 @@
         </section>
       </main>
 
-      <nav class="bottom-nav" aria-label="移动端导航"><button class="active" data-view="dashboard"><span class="icon" data-icon="layout"></span><small>总览</small></button><button data-view="attendance"><span class="icon" data-icon="users"></span><small>点名</small></button><button data-view="projector"><span class="icon" data-icon="monitor"></span><small>投影</small></button><button data-view="qa"><span class="icon" data-icon="message"></span><small>答疑</small></button><button data-view="participation"><span class="icon" data-icon="hand"></span><small>参与</small></button></nav>
+      <nav class="bottom-nav" aria-label="移动端导航"><button class="active" data-view="dashboard"><span class="icon" data-icon="layout"></span><small>总览</small></button><button data-view="attendance"><span class="icon" data-icon="users"></span><small>点名</small></button><button data-view="projector"><span class="icon" data-icon="monitor"></span><small>投影</small></button><button data-view="qa"><span class="icon" data-icon="message"></span><small>答疑</small></button><button data-view="participation"><span class="icon" data-icon="hand"></span><small>参与</small></button><button data-view="reservations"><span class="icon" data-icon="file"></span><small>预约</small></button></nav>
     </div>
   </div>
 
   <div class="modal-backdrop" id="confirmModal" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-icon"><span class="icon" data-icon="alert"></span></div><h2 id="modalTitle">确认缺勤记录</h2><p id="confirmAttendanceCopy">待核验学生仍未应答。确认后才会写入缺勤记录。</p><div class="absence-list" id="confirmAttendanceList"></div><div class="modal-actions"><button class="secondary-button" data-modal-close>暂不记录</button><button class="danger-button" id="commitAttendance">确认缺勤</button></div></div></div>
   <div class="toast-region" id="toastRegion" aria-live="polite"></div>
-  <script src="app.js?v=20261124"></script>
+  <script src="app.js?v=20261125"></script><script src="reservations.js?v=20261125"></script>
 </body>
 </html>

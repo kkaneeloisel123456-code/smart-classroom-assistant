@@ -112,7 +112,7 @@ function addLog(title, detail, kind = 'success') {
   const list = document.querySelector('#activityLog');
   const li = document.createElement('li');
   const time = new Date().toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' });
-  li.innerHTML = `<span class="log-dot ${kind}"></span><div><strong>${title}</strong><small>${detail} · ${time}</small></div>`;
+  li.innerHTML = `<span class="log-dot ${kind}"></span><div><strong>${escapeHtml(title)}</strong><small>${escapeHtml(detail)} · ${time}</small></div>`;
   list.prepend(li);
   while (list.children.length > 5) list.lastElementChild.remove();
   const audit = document.querySelector('#auditTrail');
